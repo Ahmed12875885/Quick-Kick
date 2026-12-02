@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:quick_kick/core/resources/colors_manager.dart';
 import 'package:quick_kick/core/resources/font_manager.dart';
-import 'package:quick_kick/core/resources/images_manager.dart';
 import 'package:quick_kick/core/resources/padding_manager.dart';
 import 'package:quick_kick/core/resources/size_manager.dart';
 import 'package:quick_kick/core/resources/strings_manager.dart';
@@ -17,7 +19,20 @@ class MapScreen extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Image.asset(ImagesManager.image4, fit: BoxFit.cover),
+            FlutterMap(
+              options: const MapOptions(
+                initialCenter: LatLng(30.0444, 31.2357),
+                initialZoom: 12,
+              ),
+              children: [
+                TileLayer(
+                  urlTemplate:
+                      'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                  userAgentPackageName: 'com.example.quick_kick',
+                ),
+              ],
+            ),
+
             Positioned(
               top: VerticalManager.vertical50,
               left: PaddingManager.padding16,
